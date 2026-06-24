@@ -1,0 +1,447 @@
+{
+  "layout_name": "baywa_rechnung_visualisierung_layout_v1",
+  "version": 1,
+  "source_basis": {
+    "derived_from_files": [
+      "Invoice_6110064922.pdf",
+      "Invoice_6110116448.pdf",
+      "Invoice_6127043451.pdf",
+      "Invoice_6127067833.pdf",
+      "Invoice_6152281622.pdf",
+      "Invoice_6162153609.pdf",
+      "Invoice_6162260017.pdf",
+      "Invoice_6172276817.pdf",
+      "Invoice_6222894716.pdf",
+      "Invoice_6222904369.pdf",
+      "Invoice_6222919750.pdf",
+      "Invoice_6222926918.pdf",
+      "Invoice_6222937781.pdf",
+      "Invoice_6222945297.pdf",
+      "Invoice_6223158477.pdf",
+      "Invoice_6223160186.pdf",
+      "Invoice_6252211644.pdf",
+      "Invoice_6252217656.pdf",
+      "Invoice_6252555671.pdf"
+    ],
+    "intended_usage": "Dieses Layout soll durch visualisiere_erechnungen.py zur PDF-Visualisierung verwendet werden."
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "margins_mm": {
+      "left": 14,
+      "right": 14,
+      "top": 12,
+      "bottom": 12
+    },
+    "background": "white"
+  },
+  "fonts": {
+    "family_regular": "Helvetica",
+    "family_bold": "Helvetica-Bold",
+    "title_size_pt": 17,
+    "section_size_pt": 9.5,
+    "body_size_pt": 8.5,
+    "small_size_pt": 7.2,
+    "table_header_size_pt": 8.0,
+    "table_body_size_pt": 8.0,
+    "line_height_factor": 1.15
+  },
+  "colors": {
+    "text": "#111111",
+    "border": "#2b2b2b",
+    "section_fill": "#e9e9e9",
+    "muted": "#505050"
+  },
+  "regions": {
+    "top_band": {
+      "x_mm": 14,
+      "y_mm": 12,
+      "w_mm": 182,
+      "h_mm": 22,
+      "border": true,
+      "split": "2_columns_equal",
+      "left_content": [
+        "issuer_name",
+        "issuer_branch_name",
+        "issuer_street",
+        "issuer_postcode_city"
+      ],
+      "right_content": [
+        "issuer_phone",
+        "issuer_fax",
+        "bank_name",
+        "bic",
+        "iban"
+      ]
+    },
+    "supplement_title": {
+      "x_mm": 14,
+      "y_mm": 2,
+      "text": "Ergänzungsbeleg",
+      "style": "title"
+    },
+    "address_block": {
+      "x_mm": 22,
+      "y_mm": 47,
+      "w_mm": 58,
+      "h_mm": 38,
+      "border": false,
+      "content": [
+        "customer_label_optional",
+        "customer_name_lines",
+        "customer_street_lines",
+        "customer_postcode_city"
+      ]
+    },
+    "document_box": {
+      "x_mm": 100,
+      "y_mm": 42,
+      "w_mm": 92,
+      "h_mm": 43,
+      "border": true,
+      "header_fill": true,
+      "header_content": [
+        "document_type_title",
+        "page_counter"
+      ],
+      "body_content_left": [
+        "document_status_optional",
+        "document_number_label",
+        "customer_number_label",
+        "document_date_label",
+        "reference_document_label_optional",
+        "creator_label",
+        "seller_label_optional",
+        "phone_label_optional",
+        "email_label_optional"
+      ],
+      "body_content_right": [
+        "document_number_value",
+        "customer_number_value",
+        "document_date_value",
+        "reference_document_value_optional",
+        "creator_value",
+        "seller_value_optional",
+        "phone_value_optional",
+        "email_value_optional",
+        "barcode_optional"
+      ]
+    },
+    "object_or_vehicle_block": {
+      "x_mm": 100,
+      "y_mm": 86,
+      "w_mm": 92,
+      "h_mm": 22,
+      "border": false,
+      "show_when_any_present": [
+        "machine_number",
+        "repair_object",
+        "serial_number",
+        "license_plate",
+        "contract_type",
+        "first_registration",
+        "operating_hours"
+      ]
+    },
+    "triple_info_boxes": {
+      "x_mm": 14,
+      "y_mm": 88,
+      "w_mm": 182,
+      "h_mm": 28,
+      "border": true,
+      "columns": 3,
+      "column_1": [
+        "delivery_address_or_site",
+        "site_number_optional",
+        "contact_phone_optional",
+        "contact_fax_optional"
+      ],
+      "column_2": [
+        "service_recipient",
+        "service_recipient_number",
+        "vat_id_optional",
+        "payment_terms"
+      ],
+      "column_3": [
+        "shipping_condition",
+        "incoterms",
+        "incoterms_description_optional",
+        "pickup_contact_optional"
+      ]
+    },
+    "free_text_area": {
+      "x_mm": 14,
+      "y_mm": 119,
+      "w_mm": 182,
+      "min_h_mm": 10,
+      "max_h_mm": 28,
+      "border": false,
+      "content": [
+        "introductory_texts",
+        "repair_texts",
+        "project_or_reference_notes",
+        "special_notice_lines"
+      ]
+    },
+    "currency_anchor": {
+      "x_mm": 164,
+      "y_mm": 121,
+      "text_pattern": "Währung: {currency}",
+      "align": "right"
+    },
+    "items_table": {
+      "x_mm": 14,
+      "y_mm": 131,
+      "w_mm": 182,
+      "header_h_mm": 10,
+      "row_h_mm": 7,
+      "header_fill": false,
+      "outer_border": false,
+      "horizontal_rules": true,
+      "vertical_rules": true,
+      "columns": [
+        {
+          "key": "position",
+          "label": "Pos.",
+          "w_mm": 12,
+          "align": "left"
+        },
+        {
+          "key": "article_number",
+          "label": "Artikelnummer",
+          "w_mm": 25,
+          "align": "left"
+        },
+        {
+          "key": "description",
+          "label": "Bezeichnung",
+          "w_mm": 55,
+          "align": "left"
+        },
+        {
+          "key": "quantity",
+          "label": "Menge",
+          "w_mm": 18,
+          "align": "right"
+        },
+        {
+          "key": "unit",
+          "label": "ME",
+          "w_mm": 10,
+          "align": "center"
+        },
+        {
+          "key": "unit_price",
+          "label": "Einzelpreis",
+          "w_mm": 22,
+          "align": "right"
+        },
+        {
+          "key": "price_unit",
+          "label": "PE",
+          "w_mm": 10,
+          "align": "center"
+        },
+        {
+          "key": "line_total",
+          "label": "Wert",
+          "w_mm": 20,
+          "align": "right"
+        },
+        {
+          "key": "vat_rate",
+          "label": "U %",
+          "w_mm": 10,
+          "align": "right"
+        }
+      ],
+      "supports_multiline_description": true,
+      "supports_subrows": [
+        "liefernummer",
+        "ls_position",
+        "rabatt",
+        "folge_rabatt",
+        "skonto",
+        "ean",
+        "artikelnr",
+        "hinweis",
+        "dimensions_or_packing_units",
+        "vehicle_or_machine_details"
+      ],
+      "carry_forward_marker": "Übertrag",
+      "continued_on_next_page": true
+    },
+    "totals_box": {
+      "anchoring": "below_items_table_right",
+      "w_mm": 74,
+      "row_h_mm": 6.5,
+      "content_order": [
+        "net_total",
+        "vat_total",
+        "gross_total"
+      ],
+      "gross_total_bold": true,
+      "horizontal_rules": true,
+      "vertical_rules": false
+    },
+    "payment_block": {
+      "x_mm": 14,
+      "after": "totals_box",
+      "w_mm": 182,
+      "min_h_mm": 12,
+      "content_order": [
+        "payment_terms_label_value",
+        "discount_eligible_amount_optional",
+        "value_date_optional",
+        "due_date_optional",
+        "discount_sentence_optional",
+        "amount_to_pay_or_credit_optional"
+      ]
+    },
+    "legal_text_block_page1": {
+      "x_mm": 14,
+      "after": "payment_block",
+      "w_mm": 182,
+      "max_h_mm": 34,
+      "font": "small",
+      "content": [
+        "discount_clause_optional",
+        "delivery_date_clause",
+        "advance_payment_clause_optional",
+        "retention_clause_optional",
+        "reverse_charge_notice_optional",
+        "credit_transfer_notice_optional"
+      ]
+    },
+    "signature_line_optional": {
+      "x_mm": 14,
+      "after": "legal_text_block_page1",
+      "w_mm": 182,
+      "show_when_any_present": [
+        "Aussteller:",
+        "Angewiesen:"
+      ]
+    },
+    "footer_box_page1": {
+      "x_mm": 14,
+      "y_mm": 270,
+      "w_mm": 182,
+      "h_mm": 17,
+      "border": true,
+      "split": "2_columns_approx_40_60",
+      "left_content": [
+        "board_label",
+        "chair_label",
+        "registered_office_label",
+        "vat_label",
+        "internet_label"
+      ],
+      "right_content": [
+        "board_value",
+        "chair_value",
+        "registered_office_value",
+        "vat_value",
+        "internet_value"
+      ]
+    },
+    "page2_header": {
+      "x_mm": 14,
+      "y_mm": 16,
+      "w_mm": 182,
+      "h_mm": 6,
+      "border_bottom": true,
+      "left": "customer_name_short_or_company",
+      "center": "document_number_and_date",
+      "right": "page_counter_or_duplicate"
+    },
+    "page2_body": {
+      "x_mm": 14,
+      "y_mm": 28,
+      "w_mm": 182,
+      "content": [
+        "privacy_text",
+        "sanctions_text",
+        "supplier_agb_text_optional",
+        "consumer_clause_optional",
+        "address_repetition_optional",
+        "value_date_or_credit_notice_optional"
+      ]
+    },
+    "footer_box_page2": {
+      "same_as": "footer_box_page1"
+    }
+  },
+  "document_type_mapping": {
+    "Schlussrechnung": "document_box.header_content.document_type_title",
+    "Rechnung": "document_box.header_content.document_type_title",
+    "Rechnungskorrektur": "document_box.header_content.document_type_title",
+    "Rechnungskorrektur Service (Entlastung)": "document_box.header_content.document_type_title",
+    "Rechnungskorrektur Retoure (Entlastung)": "document_box.header_content.document_type_title",
+    "Vergütung": "document_box.header_content.document_type_title",
+    "Vergütung Retoure": "document_box.header_content.document_type_title",
+    "Gebrauchtmaschinen-Gutschrift": "document_box.header_content.document_type_title",
+    "Storno Rechnung": "document_box.header_content.document_type_title",
+    "Storno Gutschrift": "document_box.header_content.document_type_title"
+  },
+  "rendering_rules": {
+    "preserve_source_wording": true,
+    "preserve_document_type_exactly": true,
+    "prefer_monochrome_like_source": true,
+    "section_headers_with_light_grey_fill": true,
+    "use_barcode_placeholder_when_source_has_barcode": true,
+    "keep_footer_box_on_every_page": true,
+    "when_source_has_page2_mostly_legal_text": "render_sparse_second_page_with_header_and_footer_only",
+    "when_line_items_overflow": "continue_table_on_next_page_with_same_header_and_uebertrag_marker",
+    "when_no_goods_issue_text_present": "render_as_secondary_status_below_document_type",
+    "currency_label_alignment": "right_of_intro_area_above_items_table",
+    "do_not_invent_missing_fields": true
+  },
+  "field_binding_hints": {
+    "issuer_block_variants": [
+      "BayWa AG Baustoffe",
+      "BayWa AG",
+      "CLAAS Main-Donau GmbH & Co. KG",
+      "CLAAS Südostbayern GmbH"
+    ],
+    "common_meta_fields": [
+      "Belegnummer",
+      "Beleg-Datum",
+      "Kundennr.",
+      "Kundennummer",
+      "USt-IdNr.",
+      "USt-IdNr./Steuernummer",
+      "Belegersteller",
+      "Verkäufer",
+      "Telefon",
+      "E-Mail",
+      "Bezugsbeleg",
+      "Bestellnummer",
+      "Auftrags-Nr."
+    ],
+    "common_shipping_fields": [
+      "Versandbedingung",
+      "Versandbedingungen",
+      "Inco-Terms",
+      "Lieferbedingung",
+      "Lieferbedingungen",
+      "Auslieferbetrieb",
+      "Ansprechpartner/Abholer"
+    ],
+    "common_totals_fields": [
+      "Nettowert",
+      "Nettowarenwert",
+      "USt",
+      "MWST-Betrag",
+      "MwSt.-Betrag",
+      "VST-Betrag",
+      "Bruttoendbetrag",
+      "Bruttorestbetrag"
+    ]
+  },
+  "implementation_note_for_script": {
+    "file_name": "visualisiere_erechnungen.layout.json",
+    "usage": "Das Skript soll diese JSON-Datei beim Start laden und Region/Spalten/Typografie exakt daraus verwenden.",
+    "fallback_behavior": "Wenn die Datei fehlt, darf das Skript nicht stillschweigend ein anderes Layout erfinden, sondern soll den Fehler protokollieren oder die Datei gezielt neu erzeugen."
+  }
+}
